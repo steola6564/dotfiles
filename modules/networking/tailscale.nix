@@ -4,6 +4,6 @@
   services.tailscale = {
     enable = true;
 
-    package = inputs.tailscale.packages.x86_64-linux.default;
+    package = inputs.tailscale.packages.${pkgs.stdenv.hostPlatform.system}.default;
   };
 }
