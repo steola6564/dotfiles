@@ -93,6 +93,18 @@
       ];
     };
 
+    nixosConfigurations.nixos-rpi = nixpkgs.lib.nixosSystem {
+      system = "aarch64-linux";
+      specialArgs = {
+        inherit inputs;
+        hostname = "nixos-rpi";
+      };
+      modules = [
+        ./hosts/nixos-rpi/configuration.nix
+        home-manager.nixosModules.home-manager
+      ];
+    };
+
     darwinConfigurations."darwin-air" = inputs.nix-darwin.lib.darwinSystem {
       system = "aarch64-darwin";
       specialArgs = {
