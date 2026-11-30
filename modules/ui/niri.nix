@@ -9,13 +9,15 @@
   services.greetd = {
     enable = true;
 
-    settings.default_session = {
-      command = "${config.programs.niri.package}/bin/niri-session";
-      user = "steola";
+    settings = rec {
+      initial_session = {
+        command = "${config.programs.niri.package}/bin/niri-session";
+        user = "steola";
+      };
+
+      default_session = initial_session;
     };
   };
-
-  systemd.user.services.niri.enableDefaultPath = false;
 
   # Packages
   environment.systemPackages = with pkgs; [
@@ -33,7 +35,7 @@
     after = [ "graphical-session.target" ];
 
     serviceConfig = {
-      ExecStart = "${pkgs.lan-mouse}/bin/lan-mouse daemon";
+      ExecStart = "${pkgs.lan-mouse}/bin/lan-mouse --daemon";
       Restart = "on-failure";
     };
   };

@@ -20,6 +20,9 @@
 
     # Home Manager
     ../../modules/home-manager.nix
+
+    ../../modules/ui/niri.nix
+
   ];
 
   # Bootloader
