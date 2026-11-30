@@ -7,7 +7,7 @@
 
     # 自動で不要なパッケージを削除する
     onActivation = { 
-      cleanup = "zap";
+      cleanup = "none";
       autoUpdate = true;
       upgrade = true;
     };
