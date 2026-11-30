@@ -7,6 +7,7 @@
     tailscale.url = "github:tailscale/tailscale";
     niri.url = "github:niri-wm/niri";
     lan-mouse.url = "github:feschber/lan-mouse";
+    noctalia.url = "github:noctalia-dev/noctalia";
     agenix.url = "github:ryantm/agenix";
     nix-darwin.url = "github:lnl7/nix-darwin/nix-darwin-25.05";
     nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
