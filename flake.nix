@@ -5,6 +5,8 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
     unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     tailscale.url = "github:tailscale/tailscale";
+    niri.url = "github:niri-wm/niri";
+    lan-mouse.url = "github:feschber/lan-mouse";
     agenix.url = "github:ryantm/agenix";
     nix-darwin.url = "github:lnl7/nix-darwin/nix-darwin-25.05";
     nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
