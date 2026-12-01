@@ -1,11 +1,14 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
-  # Niri
-  programs.niri.enable = true;
+  # Use the already pinned upstream Niri, not the older nixpkgs package.
+  programs.niri = {
+    enable = true;
+    package = inputs.niri.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  };
   hardware.graphics.enable = true;
 
-  # Automatic Login
+  # Automatic Login (preserve the existing RPi policy).
   services.greetd = {
     enable = true;
 
@@ -19,24 +22,13 @@
     };
   };
 
-  # Packages
+  # Retain fuzzel as an independent fallback launcher.
   environment.systemPackages = with pkgs; [
     alacritty
     fuzzel
-    lan-mouse
+    wl-clipboard
+    (inputs.niri.inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.xwayland-satellite)
   ];
 
-  # LAN Mouse Autostart
-  systemd.user.services.lan-mouse = {
-    description = "LAN Mouse";
-
-    wantedBy = [ "graphical-session.target" ];
-    bindsTo = [ "graphical-session.target" ];
-    after = [ "graphical-session.target" ];
-
-    serviceConfig = {
-      ExecStart = "${pkgs.lan-mouse}/bin/lan-mouse --daemon";
-      Restart = "on-failure";
-    };
-  };
+  programs.firefox.enable = true;
 }
