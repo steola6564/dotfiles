@@ -30,7 +30,7 @@
     flake-utils.url = "github:numtide/flake-utils";
   };
 
-  outputs = inputs @ { self, nixpkgs, unstable, nixos-wsl, home-manager, tailscale, agenix, vscode-extensions, nvfetcher, flake-utils, ... }:
+  outputs = inputs @ { self, nixpkgs, unstable, nixos-wsl, home-manager, tailscale, lan-mouse, agenix, vscode-extensions, nvfetcher, flake-utils, ... }:
   let
     systemOutputs = 
       flake-utils.lib.eachDefaultSystem (system:
