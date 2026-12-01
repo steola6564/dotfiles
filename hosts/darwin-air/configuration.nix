@@ -23,6 +23,7 @@
     ../../modules/darwin/mas.nix
     ../../modules/darwin/display.nix
     ../../modules/darwin/maintenance.nix
+    ../../modules/darwin/lan-mouse.nix
   ];
 }
 
